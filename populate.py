@@ -15,5 +15,6 @@ def execute_file(filename, delimiter=";"):
 
 execute_file("init.sql")
 execute_file("populate.sql")
+execute_file("add_index.sql")
 
 connect.disconnect()
