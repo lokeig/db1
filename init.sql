@@ -30,7 +30,7 @@ CREATE TABLE KeyWords(
 );
 
 CREATE TABLE User(
-    person_id INT NOT NULL, 
+    person_id INT NOT NULL AUTO_INCREMENT, 
     address VARCHAR(64) NOT NULL,
     first_name VARCHAR(32) NOT NULL,
     last_name VARCHAR(32) NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE Orders(
     person_id INT NOT NULL,
     date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     date_of_last_change DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    status ENUM('new', 'open', 'dispatched') DEFAULT 'new',
+    status ENUM("new", "open", "dispatched") DEFAULT "new",
     tracking_number INT ,
     payment_reference VARCHAR(64) NOT NULL,
     PRIMARY KEY (order_id),

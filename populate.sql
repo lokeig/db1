@@ -93,7 +93,7 @@ INSERT INTO Department (parent_id, logo, description, title)
 SET @science_fiction_books = LAST_INSERT_ID();
 
 
--- Populate
+-- PRODUCTS
 
 INSERT INTO Product (department_id, tax, price, description, title)
     VALUES(
@@ -113,13 +113,14 @@ INSERT INTO Product (department_id, tax, price, description, title)
         "iPhone 4s"
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, featured)
     VALUES(
         @laptops,
         0.25,
         15000,
         "Super slow laptop",
-        "Grandmas Laptop"
+        "Grandmas Laptop",
+        True
     );
 
 INSERT INTO Product (department_id, tax, price, description, title)
@@ -139,6 +140,7 @@ INSERT INTO Product (department_id, tax, price, description, title)
         "Super laptop",
         "Ultra fast premium laptop"
     );
+SET @super_laptop = LAST_INSERT_ID();
 
 INSERT INTO Product (department_id, tax, price, description, title)
     VALUES(
@@ -148,14 +150,16 @@ INSERT INTO Product (department_id, tax, price, description, title)
         "64GB Ram GIGA PC",
         "Ultra fast premium GIGA PC"
     );
+SET @giga_pc = LAST_INSERT_ID();
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, featured)
     VALUES(
         @pcs,
         0.25,
         8000000,
         "2MB Ram PC for spaceship",
-        "Spaceship PC (NASA)"
+        "Spaceship PC (NASA)",
+        True
     );
 
 INSERT INTO Product (department_id, tax, price, description, title)
@@ -167,14 +171,16 @@ INSERT INTO Product (department_id, tax, price, description, title)
         "Monster Attack"
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, featured)
     VALUES(
         @fantasy_books,
         0.25,
         35000,
         "Can this mighty knight win against this fierce dragon?",
-        "Knight vs Dragon"
+        "Knight vs Dragon",
+        True
     );
+SET @dragon_book = LAST_INSERT_ID();
 
 INSERT INTO Product (department_id, tax, price, description, title)
     VALUES(
@@ -185,3 +191,87 @@ INSERT INTO Product (department_id, tax, price, description, title)
         "The last moon landing"
     );
 
+-- USERS
+
+INSERT INTO User (address, first_name, last_name, middle_name, subscribed_to_newsletter, password, phone_number, email_address)
+    VALUES(
+        "road street 5, City",
+        "Alice",
+        "Doom",
+        "of",
+        False,
+        "1234",
+        "+00 12 345 67 89",
+        "alice@domain.com"
+    );
+SET @alice = LAST_INSERT_ID();
+
+INSERT INTO User (address, first_name, last_name, middle_name, subscribed_to_newsletter, password, phone_number, email_address)
+    VALUES(
+        "road street 11, City",
+        "Bob",
+        "Destroyer",
+        "the",
+        True,
+        "4321",
+        "+00 98 765 43 21",
+        "bob@domain.com"
+    );
+SET @bob = LAST_INSERT_ID();
+
+-- REVIEWS
+
+INSERT INTO Review (person_id, product_id, text, stars)
+    VALUES(
+        @alice,
+        @dragon_book,
+        "I wish I was a knight that could slay a dragon",
+        5
+    );
+
+
+INSERT INTO Review (person_id, product_id, text, stars)
+    VALUES(
+        @bob,
+        @dragon_book,
+        "I wish I was a dragon and someone would slay me",
+        2
+    );
+
+-- ORDER
+
+INSERT INTO Orders (person_id, status, tracking_number, payment_reference)
+    VALUES (
+        @bob,
+        "open",
+        1337,
+        "this_is_a_payment_reference_with_a_length_of_64_characters_yayyy"
+    );
+SET @order = LAST_INSERT_ID();
+
+INSERT INTO OrderedProduct (order_id, product_id, price, name, quantity)
+    VALUES(
+        @order,
+        @giga_pc,
+        10000000,
+        "Ultra fast premium GIGA PC",
+        1
+    );
+
+INSERT INTO OrderedProduct (order_id, product_id, price, name, quantity)
+    VALUES(
+        @order,
+        @super_laptop,
+        187500,
+        "Ultra fast premium laptop currently half price!!",
+        1
+    );
+
+INSERT INTO OrderedProduct (order_id, product_id, price, name, quantity)
+    VALUES(
+        @order,
+        NULL,
+        10000,
+        "This item will be removed in 5 days don't miss out!!!!",
+        7
+    );
