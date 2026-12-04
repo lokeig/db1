@@ -1,4 +1,3 @@
-import os
 import connect
 db = connect.connect()
 cursor = db.cursor()

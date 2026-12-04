@@ -123,13 +123,14 @@ INSERT INTO Product (department_id, tax, price, description, title, featured)
         True
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, discount)
     VALUES(
         @laptops,
         0.25,
         150000,
         "Just an average laptop",
-        "Average Joes Laptop"
+        "Average Joes Laptop",
+        0.02
     );
 
 INSERT INTO Product (department_id, tax, price, description, title)
@@ -162,13 +163,14 @@ INSERT INTO Product (department_id, tax, price, description, title, featured)
         True
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, discount)
     VALUES(
         @horror_books,
         0.25,
         25000,
         "The monsters are attacking, this will rock your socks off",
-        "Monster Attack"
+        "Monster Attack",
+        0.3
     );
 
 INSERT INTO Product (department_id, tax, price, description, title, featured)
@@ -182,13 +184,14 @@ INSERT INTO Product (department_id, tax, price, description, title, featured)
     );
 SET @dragon_book = LAST_INSERT_ID();
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, description, title, discount)
     VALUES(
         @science_fiction_books,
         0.25,
         45000,
         "A spaceship is heading towards the moon, can it land?",
-        "The last moon landing"
+        "The last moon landing",
+        0.5
     );
 
 -- USERS
@@ -274,4 +277,42 @@ INSERT INTO OrderedProduct (order_id, product_id, price, name, quantity)
         10000,
         "This item will be removed in 5 days don't miss out!!!!",
         7
+    );
+
+-- KEYWORDS
+
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        4,
+        "good"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        4,
+        "notbad"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        5,
+        "good"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        6,
+        "evil"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        7,
+        "notbad"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        7,
+        "evil"
+    );
+INSERT INTO KeyWords (product_id, word)
+    VALUES(
+        8,
+        "evil"
     );

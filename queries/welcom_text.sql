@@ -1,1 +1,0 @@
-FROM Department SELECT description WHERE parent_id IS NULL
