@@ -78,7 +78,7 @@ def task1(db, cursor):
 
 def task2(db, cursor):
     print("\nTask 2")
-    cursor.execute("DROP PROCEDURE IF EXISTS place_order")
+    cursor.execute("DROP PROCEDURE IF EXISTS make_order")
     cursor.execute("""
         CREATE PROCEDURE make_order(
             IN customer_id INT,
@@ -138,8 +138,8 @@ def main():
         cursor = db.cursor()
 
         task0(db, cursor)
-        # task1(db, cursor)
-        # task2(db, cursor)
+        task1(db, cursor)
+        task2(db, cursor)
 
     except pymysql.Error as e:
         if db:

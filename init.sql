@@ -15,7 +15,7 @@ CREATE TABLE Product(
     price INT NOT NULL,
     featured BOOLEAN NOT NULL DEFAULT FALSE,
     description VARCHAR(4096) NOT NULL,
-    stock INT NOT NULL DEFAULT 0,
+    stock INT NOT NULL,
     discount FLOAT NOT NULL DEFAULT 0,
     title VARCHAR(64) NOT NULL,
     PRIMARY KEY (product_id),

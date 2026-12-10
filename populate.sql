@@ -95,100 +95,110 @@ SET @science_fiction_books = LAST_INSERT_ID();
 
 -- PRODUCTS
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, stock, description, title)
     VALUES(
         @phones,
         0.25,
         1200000,
+        10,
         "This is the iPhone 3s",
         "iPhone 3s"
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, stock, description, title)
     VALUES(
         @phones,
         0.25,
         1400050,
+        10,
         "This is the iPhone 4s",
         "iPhone 4s"
     );
 
-INSERT INTO Product (department_id, tax, price, description, title, featured)
+INSERT INTO Product (department_id, tax, price, stock, description, title, featured)
     VALUES(
         @laptops,
         0.25,
         15000,
+        10,
         "Super slow laptop",
         "Grandmas Laptop",
         True
     );
 
-INSERT INTO Product (department_id, tax, price, description, title, discount)
+INSERT INTO Product (department_id, tax, price, stock, description, title, discount)
     VALUES(
         @laptops,
         0.25,
         150000,
+        10,
         "Just an average laptop",
         "Average Joes Laptop",
         0.02
     );
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, stock, description, title)
     VALUES(
         @laptops,
         0.25,
         1500000,
+        10,
         "Super laptop",
         "Ultra fast premium laptop"
     );
 SET @super_laptop = LAST_INSERT_ID();
 
-INSERT INTO Product (department_id, tax, price, description, title)
+INSERT INTO Product (department_id, tax, price, stock, description, title)
     VALUES(
         @pcs,
         0.25,
         8000000,
+        10,
         "64GB Ram GIGA PC",
         "Ultra fast premium GIGA PC"
     );
 SET @giga_pc = LAST_INSERT_ID();
 
-INSERT INTO Product (department_id, tax, price, description, title, featured)
+INSERT INTO Product (department_id, tax, price, stock, description, title, featured)
     VALUES(
         @pcs,
         0.25,
         8000000,
+        10,
         "2MB Ram PC for spaceship",
         "Spaceship PC (NASA)",
         True
     );
 
-INSERT INTO Product (department_id, tax, price, description, title, discount)
+INSERT INTO Product (department_id, tax, price, stock, description, title, discount)
     VALUES(
         @horror_books,
         0.25,
         25000,
+        10,
         "The monsters are attacking, this will rock your socks off",
         "Monster Attack",
         0.3
     );
 
-INSERT INTO Product (department_id, tax, price, description, title, featured)
+INSERT INTO Product (department_id, tax, price, stock, description, title, featured)
     VALUES(
         @fantasy_books,
         0.25,
         35000,
+        10,
         "Can this mighty knight win against this fierce dragon?",
         "Knight vs Dragon",
         True
     );
 SET @dragon_book = LAST_INSERT_ID();
 
-INSERT INTO Product (department_id, tax, price, description, title, discount)
+INSERT INTO Product (department_id, tax, price, stock, description, title, discount)
     VALUES(
         @science_fiction_books,
         0.25,
         45000,
+        10,
         "A spaceship is heading towards the moon, can it land?",
         "The last moon landing",
         0.5

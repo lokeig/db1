@@ -12,15 +12,17 @@ def connect():
     if db is None:
         db = pymysql.connect(
             host='127.0.0.1',
-            port=3307,
+            port=3306,
             user=db_user,
             password=db_password,
-            database=db_name,
-            connect_timeout=10
+            database=db_name
         )
     return db
 
 
 def disconnect():
-    db.commit()
-    db.close()
+    global db
+    if db is not None:
+        db.commit()
+        db.close()
+        db = None
